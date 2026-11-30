@@ -2,11 +2,11 @@ import Card from '../components/Card'
 
 function Sobre({ onNavigate }) {
   const alunos = [
-    { nome: 'Marcos Quiozini', foto: './img/Beatriz Foto.jpeg' },
-    { nome: 'Leide Francisca', foto: './img/Lucas Foto.jpg' },
-    { nome: 'Pablo Neres', foto: './img/Mateus Foto.jpg' },
-    { nome: 'Giovanna Pires', foto: './img/Nicolas Foto.jpg' },
-    { nome: 'Alexandre Riqeulme', foto: './img/Otavio Foto.jpg' },
+    { nome: 'Marcos Quiozini', foto: './img/ Foto.jpeg' },
+    { nome: 'Leide Francisca', foto: './img/ Foto.jpg' },
+    { nome: 'Pablo Neres', foto: './img/Foto.jpg' },
+    { nome: 'Giovanna Pires', foto: './img/ Foto.jpg' },
+    { nome: 'Alexandre Riquelme', foto: './img/ Foto.jpg' },
   ]
 
   const professores = [
@@ -21,11 +21,11 @@ function Sobre({ onNavigate }) {
         </button>
 
         <section className="about-hero">
-          <span className="section-label">Suricateam</span>
+          <span className="section-label">The definers</span>
           <h1>Quem construiu o Vestibular+</h1>
           <p>
             Um projeto pensado para deixar a rotina de estudo mais objetiva,
-            bonita e facil de navegar.
+            bonita e fácil de navegar.
           </p>
         </section>
 
@@ -43,7 +43,7 @@ function Sobre({ onNavigate }) {
 
         <section className="people-section">
           <div className="section-heading">
-            <span className="section-label">Orientacao</span>
+            <span className="section-label">Orientação</span>
             <h2>Professor</h2>
           </div>
           <div className="people-grid people-grid-centered">
@@ -55,7 +55,7 @@ function Sobre({ onNavigate }) {
       </main>
 
       <footer>
-        <p>Copyright 2026 Suricateam | Vestibular+</p>
+        <p>Copyright 2026 The Definers | Vestibular+ <strong> Matemática focada em Estatística</strong></p>
       </footer>
     </>
   )
