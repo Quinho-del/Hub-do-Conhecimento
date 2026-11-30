@@ -278,6 +278,20 @@ function QuestoesScreen({ route, navigation }) {
         <Text style={styles.logout}>{q.topico || q.nome_t || ''}</Text>
       </View>
       <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={styles.questionStats}>
+          <View style={styles.questionStatCard}>
+            <Text style={styles.questionStatLabel}>LISTA</Text>
+            <Text style={styles.questionStatValue}>{filteredQuestoes.length}</Text>
+          </View>
+          <View style={styles.questionStatCard}>
+            <Text style={styles.questionStatLabel}>ATUAL</Text>
+            <Text style={styles.questionStatValue}>{filteredQuestoes.length ? index + 1 : 0}</Text>
+          </View>
+          <View style={styles.questionStatCard}>
+            <Text style={styles.questionStatLabel}>MODO</Text>
+            <Text style={styles.questionStatValue}>{alternativas.length ? 'ABC' : 'Texto'}</Text>
+          </View>
+        </View>
         <View style={styles.filterPanel}>
           <Text style={styles.filterTitle}>Encontrar questão</Text>
           <View style={styles.filterTypeRow}>
@@ -442,6 +456,13 @@ const styles = StyleSheet.create({
   topTitle: { color: '#fff', fontWeight: '700', fontSize: 16 },
   logout: { color: '#86efac' },
   scroll: { padding: 16, paddingBottom: 40 },
+  questionStats: { flexDirection: 'row', gap: 8, marginBottom: 14 },
+  questionStatCard: {
+    flex: 1, backgroundColor: '#1e3a8a', borderRadius: 10, padding: 12,
+    borderWidth: 1, borderColor: '#3b82f6',
+  },
+  questionStatLabel: { color: '#bfdbfe', fontSize: 11, fontWeight: '800', marginBottom: 6 },
+  questionStatValue: { color: '#fff', fontSize: 22, fontWeight: '800' },
   filterPanel: {
     backgroundColor: '#fff', borderRadius: 12, padding: 14, marginBottom: 18,
     borderWidth: 1, borderColor: '#e2e8f0',
