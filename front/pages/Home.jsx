@@ -3,28 +3,31 @@ function Home() {
     <>
       <section className="subtitulo">
         <div className="hero-copy">
-          <span className="hero-kicker">Vestibular+ / Matematica</span>
+          <span className="hero-kicker">Vestibular+ / Matemática focada em: Estatística </span>
           <h1>
             Treine como se a prova ja tivesse comecado.
           </h1>
           <p>
-            Questoes por tema, dificuldade e vestibular em uma experiencia feita
-            para estudar rapido, revisar melhor e ganhar confianca.
+            Questoes por tema, dificuldade e vestibular em uma experiência feita
+            para estudar rápido, revisar melhor e ganhar confiança.
           </p>
         </div>
 
         <div className="hero-panel" aria-label="Resumo da plataforma">
           <div>
-            <span>Topicos</span>
-            <strong>13</strong>
+            <span>Tópicos</span>
+            <strong>3</strong>
           </div>
           <div>
             <span>Busca</span>
             <strong>ID</strong>
+            <strong>Ano</strong>
+            <strong>Vestibular</strong>
+            <strong>Nível de dificuldade</strong>
           </div>
           <div>
             <span>Feedback</span>
-            <strong>Direto</strong>
+            <strong>Direto com comentário do professor</strong>
           </div>
         </div>
       </section>
@@ -34,9 +37,9 @@ function Home() {
           <span className="section-label">Metodo</span>
           <h3>Estudo que cabe no intervalo</h3>
           <ul className="info-topicos">
-            <li>Foco em raciocinio e resolucao</li>
+            <li>Foco em raciocinio e resolução</li>
             <li>Filtros por tema e dificuldade</li>
-            <li>Comentarios para corrigir a rota</li>
+            <li>Comentários para corrigir a rota</li>
           </ul>
         </aside>
       </main>
@@ -46,7 +49,7 @@ function Home() {
           <span className="section-label">Contato</span>
           <h3>Fale com a gente</h3>
           <p>
-            Duvidas sobre estudos ou sobre a plataforma? Nossa equipe esta pronta
+            Dúvidas sobre estudos ou sobre a plataforma? Nossa equipe esta pronta
             para ajudar.
           </p>
         </div>
@@ -67,7 +70,7 @@ function Home() {
       </section>
 
       <footer>
-        <p>Copyright 2026 The definers | Vestibular+</p>
+        <p>Copyright 2026 - The definers | Vestibular+ <strong> Matemática focada em Estatística</strong></p>
       </footer>
     </>
   )
