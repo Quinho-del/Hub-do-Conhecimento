@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   StyleSheet, Text, View, TextInput, TouchableOpacity,
   ActivityIndicator, ScrollView, SafeAreaView, StatusBar,
@@ -187,6 +187,43 @@ function QuestoesScreen({ route, navigation }) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState('');
   const [resultado, setResultado] = useState(null);
+  const [searchType, setSearchType] = useState('id');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedTopico, setSelectedTopico] = useState('');
+  const [selectedDificuldade, setSelectedDificuldade] = useState('');
+
+  const topicos = useMemo(
+    () => [...new Set(questoes.map((q) => q.topico || q.nome_t).filter(Boolean))].sort(),
+    [questoes],
+  );
+  const dificuldades = useMemo(
+    () => [...new Set(questoes.map((q) => q.dificuldade || q.nome_d).filter(Boolean))].sort(),
+    [questoes],
+  );
+  const filteredQuestoes = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    return questoes.filter((q) => {
+      const id = String(q.id_questao || q.idq || q.id || '');
+      const ano = String(q.ano || '');
+      const vestibular = String(q.vestibular || '').toLowerCase();
+      const topico = String(q.topico || q.nome_t || '');
+      const dificuldade = String(q.dificuldade || q.nome_d || '');
+      const matchesSearch = !term || (
+        searchType === 'id' ? id === term :
+        searchType === 'ano' ? ano === term :
+        vestibular.includes(term)
+      );
+      return matchesSearch &&
+        (!selectedTopico || topico === selectedTopico) &&
+        (!selectedDificuldade || dificuldade === selectedDificuldade);
+    });
+  }, [questoes, searchTerm, searchType, selectedTopico, selectedDificuldade]);
+
+  useEffect(() => {
+    setIndex(0);
+    setSelected('');
+    setResultado(null);
+  }, [searchTerm, searchType, selectedTopico, selectedDificuldade]);
 
   if (!questoes.length) {
     return (
@@ -196,7 +233,7 @@ function QuestoesScreen({ route, navigation }) {
     );
   }
 
-  const q = questoes[index];
+  const q = filteredQuestoes[index] || questoes[0];
   const enunciado = q.enunciado || q.enunciado_q || '';
 
   // Extrai alternativas A-E do enunciado
@@ -228,7 +265,7 @@ function QuestoesScreen({ route, navigation }) {
   function proxima() {
     setSelected('');
     setResultado(null);
-    if (index < questoes.length - 1) setIndex(index + 1);
+    if (index < filteredQuestoes.length - 1) setIndex(index + 1);
     else navigation.navigate('Home');
   }
 
@@ -241,6 +278,57 @@ function QuestoesScreen({ route, navigation }) {
         <Text style={styles.logout}>{q.topico || q.nome_t || ''}</Text>
       </View>
       <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={styles.filterPanel}>
+          <Text style={styles.filterTitle}>Encontrar questão</Text>
+          <View style={styles.filterTypeRow}>
+            {[
+              ['id', 'ID'],
+              ['ano', 'Ano'],
+              ['vestibular', 'Vestibular'],
+            ].map(([value, label]) => (
+              <TouchableOpacity key={value} style={[styles.filterType, searchType === value && styles.filterTypeSelected]} onPress={() => setSearchType(value)}>
+                <Text style={searchType === value ? styles.filterTypeTextSelected : styles.filterTypeText}>{label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <TextInput
+            style={styles.filterInput}
+            placeholder={searchType === 'id' ? 'Digite o ID da questão' : searchType === 'ano' ? 'Digite o ano' : 'Digite o vestibular'}
+            placeholderTextColor="#94a3b8"
+            value={searchTerm}
+            onChangeText={setSearchTerm}
+            keyboardType={searchType === 'id' || searchType === 'ano' ? 'numeric' : 'default'}
+          />
+          <Text style={styles.filterLabel}>Tópicos</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipsRow}>
+            <TouchableOpacity style={[styles.chip, !selectedTopico && styles.chipSelected]} onPress={() => setSelectedTopico('')}>
+              <Text style={!selectedTopico ? styles.chipTextSelected : styles.chipText}>Todos</Text>
+            </TouchableOpacity>
+            {topicos.map((topico) => (
+              <TouchableOpacity key={topico} style={[styles.chip, selectedTopico === topico && styles.chipSelected]} onPress={() => setSelectedTopico(topico)}>
+                <Text style={selectedTopico === topico ? styles.chipTextSelected : styles.chipText}>{topico}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+          <Text style={styles.filterLabel}>Dificuldade</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipsRow}>
+            <TouchableOpacity style={[styles.chip, !selectedDificuldade && styles.chipSelected]} onPress={() => setSelectedDificuldade('')}>
+              <Text style={!selectedDificuldade ? styles.chipTextSelected : styles.chipText}>Todas</Text>
+            </TouchableOpacity>
+            {dificuldades.map((dificuldade) => (
+              <TouchableOpacity key={dificuldade} style={[styles.chip, selectedDificuldade === dificuldade && styles.chipSelected]} onPress={() => setSelectedDificuldade(dificuldade)}>
+                <Text style={selectedDificuldade === dificuldade ? styles.chipTextSelected : styles.chipText}>{dificuldade}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+          {(searchTerm || selectedTopico || selectedDificuldade) ? (
+            <TouchableOpacity style={styles.clearButton} onPress={() => { setSearchTerm(''); setSearchType('id'); setSelectedTopico(''); setSelectedDificuldade(''); }}>
+              <Text style={styles.clearButtonText}>Limpar filtros</Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
+        {!filteredQuestoes.length ? <View style={styles.notice}><Text style={styles.error}>Nenhuma questão encontrada.</Text></View> : null}
+        {filteredQuestoes.length > 0 && <>
         <Text style={styles.enunciado}>{enunciadoLimpo}</Text>
         {alternativas.map((alt) => (
           <TouchableOpacity
@@ -277,6 +365,7 @@ function QuestoesScreen({ route, navigation }) {
             </Text>
           </TouchableOpacity>
         </View>
+        </>}
       </ScrollView>
     </SafeAreaView>
   );
@@ -353,6 +442,28 @@ const styles = StyleSheet.create({
   topTitle: { color: '#fff', fontWeight: '700', fontSize: 16 },
   logout: { color: '#86efac' },
   scroll: { padding: 16, paddingBottom: 40 },
+  filterPanel: {
+    backgroundColor: '#fff', borderRadius: 12, padding: 14, marginBottom: 18,
+    borderWidth: 1, borderColor: '#e2e8f0',
+  },
+  filterTitle: { fontSize: 18, fontWeight: '700', color: '#0f172a', marginBottom: 12 },
+  filterTypeRow: { flexDirection: 'row', gap: 8, marginBottom: 10 },
+  filterType: { flex: 1, paddingVertical: 10, borderRadius: 8, backgroundColor: '#e2e8f0', alignItems: 'center' },
+  filterTypeSelected: { backgroundColor: '#dbeafe', borderWidth: 1, borderColor: '#2563eb' },
+  filterTypeText: { color: '#475569', fontWeight: '600' },
+  filterTypeTextSelected: { color: '#1d4ed8', fontWeight: '700' },
+  filterInput: {
+    backgroundColor: '#f8fafc', borderRadius: 8, padding: 12, marginBottom: 12,
+    borderWidth: 1, borderColor: '#cbd5e1', fontSize: 15,
+  },
+  filterLabel: { color: '#334155', fontWeight: '700', marginBottom: 6 },
+  chipsRow: { gap: 8, paddingBottom: 12 },
+  chip: { borderRadius: 20, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#f1f5f9', borderWidth: 1, borderColor: '#e2e8f0' },
+  chipSelected: { backgroundColor: '#dbeafe', borderColor: '#2563eb' },
+  chipText: { color: '#475569', fontSize: 13 },
+  chipTextSelected: { color: '#1d4ed8', fontWeight: '700', fontSize: 13 },
+  clearButton: { alignSelf: 'flex-start', paddingVertical: 6 },
+  clearButtonText: { color: '#dc2626', fontWeight: '700' },
   sectionTitle: { fontSize: 18, fontWeight: '700', marginBottom: 12, color: '#0f172a' },
   statsRow: { flexDirection: 'row', gap: 12, marginBottom: 20 },
   statCard: {
