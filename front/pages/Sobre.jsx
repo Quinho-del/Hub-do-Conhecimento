@@ -2,9 +2,9 @@ import Card from '../components/Card'
 
 function Sobre({ onNavigate }) {
   const alunos = [
-    { nome: 'Marcos Quiozini', foto: '/img/imagem.marcos.jpg' },
+    { nome: 'Marcos Quiozini', foto: '/img/imagem.marcos.jpeg' },
     { nome: 'Leide Francisca', foto: '/img/imagem.leide.jpg' },
-    { nome: 'Pablo Neres', foto: '/img/imagem.pabloneres.jpg' },
+    { nome: 'Pablo Neres', foto: '/img/imagem.pabloneres.jpeg' },
     { nome: 'Giovanna Pires', foto: '/img/imagem.giovannapires.jpg' },
     { nome: 'Alexandre Riquelme', foto: '/img/imagem.alexanderriquelme.png' },
   ]
