@@ -1,8 +1,9 @@
 import Card from '../components/Card'
+import fotoMarcos from '../../img/imagem.marcos(1).jpg'
 
 function Sobre({ onNavigate }) {
   const alunos = [
-    { nome: 'Marcos Quiozini', foto: '/img/imagem.marcos.(1).jpg' },
+    { nome: 'Marcos Quiozini', foto: fotoMarcos },
     { nome: 'Leide Francisca', foto: '/img/imagem.leide.jpg' },
     { nome: 'Pablo Neres', foto: '/img/imagem.pabloneres(1).jpg' },
     { nome: 'Giovanna Pires', foto: '/img/imagem.giovannapires.jpg' },
