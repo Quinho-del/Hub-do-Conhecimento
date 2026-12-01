@@ -4,13 +4,13 @@ function Sobre({ onNavigate }) {
   const alunos = [
     { nome: 'Marcos Quiozini' },
     { nome: 'Leide Francisca', foto: '/img/imagem.leide.jpg' },
-    { nome: 'Pablo Neres' },
+    { nome: 'Pablo Neres', foto: '/img/imagem.pabloneres.jpg' },
     { nome: 'Giovanna Pires', foto: '/img/imagem.giovannapires.jpg' },
-    { nome: 'Alexandre Riquelme' },
+    { nome: 'Alexandre Riquelme', foto: '/img/imagem.alexanderriquelme.jpg' },
   ]
 
   const professores = [
-    { nome: 'Professor Muller' },
+    { nome: 'Professor Muller', foto: '/img/imagem.professormuller.jpg' },
   ]
 
   return (
