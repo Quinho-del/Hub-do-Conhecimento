@@ -16,6 +16,7 @@ function mapRow(row) {
   mapped.dificuldade = row.dificuldade || mapped.nome_d
   mapped.ano = row.ano || row.data || row.data_q
   mapped.caminho = row.caminho || row.imagem || row.img || ''
+  mapped.imagem = row.imagem || row.caminho || row.img || ''
   mapped.resp_texto_r = row.resp_texto_r || row.resposta_correta || row.resposta || ''
   mapped.comentario_prof_r = row.comentario_prof_r || row.explicacao || row.comentario || ''
 

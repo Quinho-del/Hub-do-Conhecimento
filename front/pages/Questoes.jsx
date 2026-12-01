@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { apiFetch } from '../api.js'
+import { apiFetch, API_URL } from '../api.js'
 
 function getId(questao) {
   return questao?.id_q || questao?.id_questao || questao?.id
@@ -11,6 +11,13 @@ function getTitulo(questao) {
 
 function getEnunciado(questao) {
   return questao?.enunciado_q || questao?.enunciado || ''
+}
+
+function getImagem(questao) {
+  const valor = questao?.imagem || questao?.caminho || questao?.img || ''
+  if (!valor) return ''
+  if (/^https?:\/\//i.test(valor)) return valor
+  return `${API_URL}/${String(valor).replace(/^\//, '')}`
 }
 
 function getDificuldade(questao) {
@@ -490,6 +497,14 @@ function Questoes({ onNavigate }) {
             </div>
 
             <div className="question-text">
+              {getImagem(questaoAtual) && (
+                <img
+                  className="question-image"
+                  src={getImagem(questaoAtual)}
+                  alt={`Imagem da questão ${getId(questaoAtual)}`}
+                  onError={(event) => { event.currentTarget.style.display = 'none' }}
+                />
+              )}
               {questaoAtual ? (
                 limparEnunciado(getEnunciado(questaoAtual))
                   .split('\n')

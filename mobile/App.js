@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   StyleSheet, Text, View, TextInput, TouchableOpacity,
-  ActivityIndicator, ScrollView, SafeAreaView, StatusBar,
+  ActivityIndicator, ScrollView, SafeAreaView, StatusBar, Image,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NavigationContainer } from '@react-navigation/native';
@@ -9,6 +9,13 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { API_URL } from './src/config';
 
 const Stack = createNativeStackNavigator();
+
+function getQuestionImage(question) {
+  const value = question?.imagem || question?.caminho || question?.img || '';
+  if (!value) return '';
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${API_URL.replace(/\/$/, '')}/${String(value).replace(/^\//, '')}`;
+}
 
 async function api(path, options = {}) {
   const token = await AsyncStorage.getItem('jwtToken');
@@ -343,6 +350,14 @@ function QuestoesScreen({ route, navigation }) {
         </View>
         {!filteredQuestoes.length ? <View style={styles.notice}><Text style={styles.error}>Nenhuma questão encontrada.</Text></View> : null}
         {filteredQuestoes.length > 0 && <>
+        {getQuestionImage(q) ? (
+          <Image
+            source={{ uri: getQuestionImage(q) }}
+            style={styles.questionImage}
+            resizeMode="contain"
+            accessibilityLabel="Imagem da questao"
+          />
+        ) : null}
         <Text style={styles.enunciado}>{enunciadoLimpo}</Text>
         {alternativas.map((alt) => (
           <TouchableOpacity
@@ -501,6 +516,10 @@ const styles = StyleSheet.create({
   topicName: { fontWeight: '600', color: '#0f172a' },
   topicCount: { color: '#64748b', fontSize: 13, marginTop: 2 },
   enunciado: { fontSize: 15, color: '#334155', marginBottom: 16, lineHeight: 22 },
+  questionImage: {
+    width: '100%', height: 220, backgroundColor: '#fff', borderRadius: 10,
+    marginBottom: 16, borderWidth: 1, borderColor: '#e2e8f0',
+  },
   option: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff',
     borderRadius: 10, padding: 14, marginBottom: 8, borderWidth: 1.5, borderColor: '#e2e8f0',

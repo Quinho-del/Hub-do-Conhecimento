@@ -5,6 +5,7 @@ const selectQuestoes = `
     q.idq AS id_questao,
     q.enunciado,
     q.referencias,
+    q.imagem,
     q.nivel_de_dificuldade AS dificuldade,
     t.nome AS topico,
     t.descricao AS descricao_topico,

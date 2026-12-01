@@ -1023,3 +1023,13 @@ p {
     min-height: 360px;
   }
 }
+.question-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 0 0 1rem;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  background: #fff;
+}

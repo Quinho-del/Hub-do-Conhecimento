@@ -31,11 +31,15 @@ CREATE TABLE IF NOT EXISTS questao (
   idq                   SERIAL PRIMARY KEY,
   enunciado             TEXT NOT NULL,
   referencias           TEXT,
+  imagem                TEXT,
   nivel_de_dificuldade  TEXT,
   idtopico              INTEGER REFERENCES topico(idt) ON DELETE SET NULL,
   vestibular            INTEGER REFERENCES vestibular(idv) ON DELETE SET NULL,
   idresposta            INTEGER REFERENCES resposta(idr) ON DELETE SET NULL
 );
+
+-- Compatibilidade com bancos criados antes da coluna de imagem existir.
+ALTER TABLE questao ADD COLUMN IF NOT EXISTS imagem TEXT;
 
 CREATE INDEX IF NOT EXISTS idx_questao_topico ON questao(idtopico);
 CREATE INDEX IF NOT EXISTS idx_questao_vestibular ON questao(vestibular);
