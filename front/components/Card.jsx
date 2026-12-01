@@ -16,7 +16,7 @@ function Card({ foto, nome }) {
   return (
     <article className="person-card">
       <div className="person-photo">
-        {!imageError ? (
+        {foto && !imageError ? (
           <img src={foto} alt={nome} onError={() => setImageError(true)} />
         ) : (
           <span>{getInitials(nome)}</span>
