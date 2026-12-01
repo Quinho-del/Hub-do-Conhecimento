@@ -1,13 +1,18 @@
 import Card from '../components/Card'
 import mulluer from '/public/img/imagem.professormuller.jpg'
+import leide from '/public/img/imagem.leide.jpg'
+import pablo from '/public/img/imagem.pablo.jpg'
+import giovanna from '/public/img/imagem.giovannapires.jpg'
+import alexandre from '/public/img/alexandreriquelme.jpg'
+import marcos from '/public/img/imagem.marcos.jpg'
 
 function Sobre({ onNavigate }) {
   const alunos = [
-    { nome: 'Marcos Quiozini', foto: '/public/img/imagem.marcos.jpg' },
-    { nome: 'Leide Francisca', foto: '/public/img/imagem.leide.jpg' },
-    { nome: 'Pablo Neres', foto: '/public/img/imagem.pablo.jpg' },
-    { nome: 'Giovanna Pires', foto: '/public/img/imagem.giovannapires.jpg' },
-    { nome: 'Alexandre Riquelme', foto: '/public/img/alexandreriquelme.jpg' },
+    { nome: 'Marcos Quiozini', foto: marcos },
+    { nome: 'Leide Francisca', foto: leide },
+    { nome: 'Pablo Neres', foto: pablo },
+    { nome: 'Giovanna Pires', foto: giovanna },
+    { nome: 'Alexandre Riquelme', foto: alexandre },
   ]
 
   const professores = [
