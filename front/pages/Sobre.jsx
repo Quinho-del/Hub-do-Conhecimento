@@ -3,7 +3,7 @@ import mulluer from '/public/img/imagem.professormuller.jpg'
 import leide from '/public/img/imagem.leide.jpg'
 import pablo from '/public/img/imagem.pablo.jpg'
 import giovanna from '/public/img/imagem.giovannapires.jpg'
-import alexandre from '/public/img/alexandreriquelme.jpg'
+import alexandre from '/public/img/imagem.alexandreriquelme.jpg'
 import marcos from '/public/img/imagem.marcos.jpg'
 
 function Sobre({ onNavigate }) {
